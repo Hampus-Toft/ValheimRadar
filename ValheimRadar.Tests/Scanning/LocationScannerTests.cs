@@ -103,6 +103,44 @@ namespace ValheimRadar.Tests.Scanning
             Assert.Equal("Infested Mine", RadarConfig.GetCurrentLocationDisplayName("location:dungeon_dvergrtown", "Dvergr Town"));
         }
 
+        // Every Mistlands Location prefab in the game's asset bundles (read from the decompressed
+        // StreamingAssets/SoftRef bundles, December 2026). Only the two prefabs that carry a dungeon generator
+        // (DG_DvergrTown / DG_DvergrBoss) and a $location_* label are dungeons; the rest are
+        // surface structures and must never be pinned as one.
+        [Theory]
+        [InlineData("mistlands_dvergrtownentrance1", "dungeon_dvergrtown", RadarConfig.LocationGroup.DungeonEntrance)]
+        [InlineData("mistlands_dvergrtownentrance2", "dungeon_dvergrtown", RadarConfig.LocationGroup.DungeonEntrance)]
+        [InlineData("mistlands_dvergrbossentrance1", "boss_queen", RadarConfig.LocationGroup.BossAltar)]
+        [InlineData("mistlands_harbour1", "ruin_mistlandsharbour", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_guardtower1_new", "ruin_dvergrguardtower", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_guardtower1_ruined_new", "ruin_dvergrguardtower", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_guardtower1_ruined_new2", "ruin_dvergrguardtower", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_guardtower2_new", "ruin_dvergrguardtower", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_guardtower3_new", "ruin_dvergrguardtower", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_guardtower3_ruined_new", "ruin_dvergrguardtower", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_lighthouse1_new", "ruin_mistlandslighthouse", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_excavation1", "ruin_dvergrexcavation", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_excavation2", "ruin_dvergrexcavation", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_excavation3", "ruin_dvergrexcavation", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_viaduct1", "ruin_mistlandsviaduct", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_viaduct2", "ruin_mistlandsviaduct", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_roadpost1", "ruin_mistlandsroadpost", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_rockspire1", "ruin_mistlandsrockspire", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_giant1", "ruin_giantremains", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_giant2", "ruin_giantremains", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_swords1", "ruin_giantswords", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_swords2", "ruin_giantswords", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_swords3", "ruin_giantswords", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_statue1", "ruin_mistlandsstatue", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_statue2", "ruin_mistlandsstatue", RadarConfig.LocationGroup.Ruin)]
+        [InlineData("mistlands_statuegroup1", "ruin_mistlandsstatue", RadarConfig.LocationGroup.Ruin)]
+        public void MistlandsLocations_DungeonsAndSurfaceStructuresAreNotMixed(string prefabLower, string canonicalKey, RadarConfig.LocationGroup group)
+        {
+            Assert.True(RadarConfig.LocationPrefabLookup.TryGetValue(prefabLower, out var def));
+            Assert.Equal(canonicalKey, def.CanonicalKey);
+            Assert.Equal(group, def.Group);
+        }
+
         [Theory]
         [InlineData("location:not_a_real_location", "Saved Name")]
         [InlineData("resource:copper", "Saved Name")]
