@@ -7,9 +7,9 @@ under 1.9.1 and 1.12.2.
 
 - **Added:** Mistlands **Hare** toggle (Creatures (Mistlands)), with its trophy icon. Hares used to
   only show up under "Passive Animals (Unlisted)" with a generic icon.
-- **Changed:** the **Dvergr Town** dungeon toggle now says it covers **Infested Mine** entrances,
-  and the Dungeon Entrances group description lists it, so it's easier to find. The setting
-  name is unchanged, so your setting carries over.
+- **Fixed:** the Mistlands dungeon was labelled "Dvergr Town" (its internal name); its pin and
+  toggle now use the in-game name **Infested Mine**. Your on/off setting carries over, and pins
+  you'd already found are relabelled automatically.
 
 ## 1.14.0 - 2026-10-10
 
