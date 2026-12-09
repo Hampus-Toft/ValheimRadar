@@ -175,7 +175,7 @@ namespace ValheimRadar
             new CreatureDefinition("greydwarf", new[] { "greydwarf" }, "Greydwarf", SecBlackForest, isMonster: true),
             new CreatureDefinition("greydwarf_elite", new[] { "greydwarf_elite" }, "Greydwarf Brute", SecBlackForest, isMonster: true),
             new CreatureDefinition("greydwarf_shaman", new[] { "greydwarf_shaman" }, "Greydwarf Shaman", SecBlackForest, isMonster: true),
-            new CreatureDefinition("skeleton", new[] { "skeleton", "skeleton_meadows", "skeleton_mountains", "skeleton_swamps", "skeleton_poison", "skeleton_hildir" }, "Skeleton", SecBlackForest, isMonster: true),
+            new CreatureDefinition("skeleton", new[] { "skeleton", "skeleton_meadows", "skeleton_mountains", "skeleton_swamps", "skeleton_poison", "skeleton_hildir", "skeleton_deepnorth" }, "Skeleton", SecBlackForest, isMonster: true),
             new CreatureDefinition("troll", new[] { "troll" }, "Troll", SecBlackForest, isMonster: true),
 
             // SWAMP
@@ -235,11 +235,36 @@ namespace ValheimRadar
             // Hatches from a Mistlands egg as "Chicken" and grows into a tameable "Hen". No trophy sprite.
             new CreatureDefinition("hen", new[] { "hen", "chicken" }, "Hen", SecMistlands, isMonster: false, tameable: true),
 
-            // ASHLANDS
+            // ASHLANDS - prefab names and in-game names ($enemy_*) from the game's own asset bundles and
+            // localization table. Until v1.15.2 everything here but Asksvin fell into the generic
+            // "Hostile Monsters (Unlisted)" bucket: no toggle, and the generic monster icon.
             new CreatureDefinition("asksvin", new[] { "asksvin", "asksvin_hatchling" }, "Asksvin", SecAshlands, isMonster: true, tameable: true),
+            // The *_fader variants are the copies Fader summons during its fight.
+            new CreatureDefinition("charred_melee", new[] { "charred_melee", "charred_melee_fader", "charred_melee_dyrnwyn" }, "Charred Warrior", SecAshlands, isMonster: true),
+            new CreatureDefinition("charred_archer", new[] { "charred_archer", "charred_archer_fader" }, "Charred Marksman", SecAshlands, isMonster: true),
+            new CreatureDefinition("charred_mage", new[] { "charred_mage" }, "Charred Warlock", SecAshlands, isMonster: true),
+            new CreatureDefinition("charred_twitcher", new[] { "charred_twitcher", "charred_twitcher_summoned" }, "Charred Twitcher", SecAshlands, isMonster: true),
+            new CreatureDefinition("morgen", new[] { "morgen", "morgen_nonsleeping" }, "Morgen", SecAshlands, isMonster: true),
+            new CreatureDefinition("volture", new[] { "volture" }, "Volture", SecAshlands, isMonster: true),
+            new CreatureDefinition("fallenvalkyrie", new[] { "fallenvalkyrie" }, "Fallen Valkyrie", SecAshlands, isMonster: true),
+            new CreatureDefinition("bonemawserpent", new[] { "bonemawserpent" }, "Bonemaw", SecAshlands, isMonster: true),
+            new CreatureDefinition("bloblava", new[] { "bloblava" }, "Lava Blob", SecAshlands, isMonster: true),
 
-            // DEEP NORTH
+            // DEEP NORTH - same source as Ashlands above.
             new CreatureDefinition("moose", new[] { "moose", "moose_calf", "moose_spiritcaller" }, "Moose", SecDeepNorth, isMonster: false, tameable: true),
+            new CreatureDefinition("seal", new[] { "seal", "seal_pup" }, "Seal", SecDeepNorth, isMonster: false),
+            new CreatureDefinition("barka", new[] { "barka" }, "Barka", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("frysling", new[] { "frysling" }, "Frysling", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("trollfrost", new[] { "trollfrost" }, "Gammeltroll", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("ulv", new[] { "ulv" }, "Ulv", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("unbjorn", new[] { "unbjorn" }, "Vile", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("jotunwarrior", new[] { "jotunwarrior", "jotunwarriordualwield", "jotunwarriorsword2h" }, "Krigen", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("jotunwitch", new[] { "jotunwitch" }, "Hexen", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("blobfrost", new[] { "blobfrost" }, "Frost Blob", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("blobmork", new[] { "blobmork", "blobmorkbig", "blobmorkmini" }, "Pulp", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("elaking", new[] { "elaking" }, "Elaking", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("elakingmole", new[] { "elakingmole" }, "Eyeless One", SecDeepNorth, isMonster: true),
+            new CreatureDefinition("fallenwarrior", new[] { "fallenwarrior" }, "Fallen Warrior", SecDeepNorth, isMonster: true),
 
             // BOSSES & NOTABLE CREATURES - previously only reachable via the generic hostile
             // fallback (no CreatureDefinitions entry existed for any of these), so individually
@@ -252,6 +277,8 @@ namespace ValheimRadar
             new CreatureDefinition("yagluth", new[] { "goblinking" }, "Yagluth", SecBosses, isMonster: true),
             new CreatureDefinition("queen", new[] { "seekerqueen" }, "The Queen", SecBosses, isMonster: true),
             new CreatureDefinition("fader", new[] { "fader" }, "Fader", SecBosses, isMonster: true),
+            // Deep North boss ($enemy_frozenking); _p2/_p3 are its later fight phases.
+            new CreatureDefinition("frozenking", new[] { "frozenking", "frozenking_p2", "frozenking_p3" }, "Kall Fimbulbringer", SecBosses, isMonster: true),
             new CreatureDefinition("serpent", new[] { "serpent" }, "Sea Serpent", SecBosses, isMonster: true),
             // Not a Character/Humanoid (no AI, not directly attackable) - a MineRock-based ocean
             // structure. What players commonly call a "kraken" is this - Valheim has no creature
@@ -313,6 +340,7 @@ namespace ValheimRadar
             new LocationDefinition("boss_moder", new[] { "dragonqueen" }, "Moder Altar", SecBossLocations, LocationGroup.BossAltar, "boss_altar.png", "TrophyDragonQueen"),
             new LocationDefinition("boss_yagluth", new[] { "goblinking" }, "Yagluth Altar", SecBossLocations, LocationGroup.BossAltar, "boss_altar.png", "TrophyGoblinKing"),
             new LocationDefinition("boss_queen", new[] { "mistlands_dvergrbossentrance1" }, "Queen Entrance", SecBossLocations, LocationGroup.BossAltar, "boss_altar.png", "TrophySeekerQueen"),
+            new LocationDefinition("boss_fader", new[] { "faderlocation" }, "Fader Altar", SecBossLocations, LocationGroup.BossAltar, "boss_altar.png", "TrophyFader"),
 
             // LANDMARKS - always shown unconditionally (AlwaysEnabled), not gated by any group/
             // toggle and not bound as a config entry at all (see Locations.Clear() loop below and
@@ -342,6 +370,8 @@ namespace ValheimRadar
             // prefab/dungeon-generator name). Was labelled "Dvergr Town" before v1.15.1.
             new LocationDefinition("dungeon_dvergrtown", new[] { "mistlands_dvergrtownentrance1", "mistlands_dvergrtownentrance2" }, "Infested Mine", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png",
                 legacyDisplayName: "Dvergr Town"),
+            // Ashlands Morgen den ($location_morgenhole). Uses the Morgen trophy so it stands out from other dungeons.
+            new LocationDefinition("dungeon_putridhole", new[] { "morgenhole1", "morgenhole2", "morgenhole3" }, "Putrid Hole", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png", "TrophyMorgen"),
 
             // RUNESTONES - one entry per biome variant.
             new LocationDefinition("runestone_greydwarfs", new[] { "runestone_greydwarfs" }, "Runestone (Greydwarfs)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
@@ -354,6 +384,7 @@ namespace ValheimRadar
             new LocationDefinition("runestone_draugr", new[] { "runestone_draugr" }, "Runestone (Draugr)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
             new LocationDefinition("runestone_swamps", new[] { "runestone_swamps" }, "Runestone (Swamps)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
             new LocationDefinition("runestone_plains", new[] { "runestone_plains" }, "Runestone (Plains)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
+            new LocationDefinition("runestone_ashlands", new[] { "runestone_ashlands" }, "Runestone (Ashlands)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
 
             // RUINS & STRUCTURES
             new LocationDefinition("ruin_blackforestruins", new[] { "ruin1", "ruin2", "stonehouse3", "stonehouse4" }, "Black Forest Ruins", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
@@ -392,6 +423,20 @@ namespace ValheimRadar
             new LocationDefinition("ruin_swamphut", new[] { "swamphut1", "swamphut2", "swamphut3", "swamphut4", "swamphut5" }, "Swamp Hut", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
             new LocationDefinition("ruin_swampwell", new[] { "swampwell1" }, "Swamp Well", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
             new LocationDefinition("ruin_meteorite", new[] { "meteorite" }, "Meteorite", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
+            // ASHLANDS - every Ashlands ZoneLocation in the game data except DevWallAsh (disabled) and
+            // LeviathanLava (already pinned as a creature, see the "leviathan" CreatureDefinition).
+            // Vanilla icons are verified sprite names (Jotunn sprite list), picked to tell these apart.
+            new LocationDefinition("ruin_charredfortress", new[] { "charredfortress" }, "Charred Fortress", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
+            new LocationDefinition("ruin_ashlandsruins", new[] { "ashlandruins", "fortressruins" }, "Ashlands Ruins", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
+            new LocationDefinition("ruin_charredruins", new[] { "charredruins1", "charredruins2", "charredruins3", "charredruins4" }, "Charred Ruins", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
+            new LocationDefinition("ruin_charredtowerruins", new[] { "charredtowerruins1", "charredtowerruins1_dvergr", "charredtowerruins2", "charredtowerruins3" }, "Charred Tower Ruins", SecRuinLocations, LocationGroup.Ruin, "ruin.png"),
+            new LocationDefinition("ruin_volturenest", new[] { "volturenest" }, "Volture Nest", SecRuinLocations, LocationGroup.Ruin, "ruin.png", "VoltureEgg"),
+            // The three unique puzzle sites (one is the Tomb of Lord Reto); vanilla's own map icon for them.
+            new LocationDefinition("ruin_placeofmystery", new[] { "placeofmystery1", "placeofmystery2", "placeofmystery3" }, "Place of Mystery", SecRuinLocations, LocationGroup.Ruin, "ruin.png", "mapicon_mysteriousplace2"),
+            // Twitcher spawner ($enemy_charredtwitcherspawner), ~300 per world. Off by default: a Location
+            // pin stays after the monument is destroyed (cross it out instead).
+            new LocationDefinition("ruin_monumentoftorment", new[] { "charredstone_spawner" }, "Monument of Torment", SecRuinLocations, LocationGroup.Ruin, "ruin.png", "charredskull", defaultEnabled: false),
+            new LocationDefinition("ruin_sulfurarch", new[] { "sulfurarch" }, "Sulfur Arch", SecRuinLocations, LocationGroup.Ruin, "ruin.png", defaultEnabled: false),
         };
 
         // Flat exact-match lookup built once from every LocationDefinition's PrefabNames - mirrors
@@ -693,7 +738,7 @@ namespace ValheimRadar
             Group_FunctionalStructures = Bind(config, "02 - Master Groups", "Enable Functional Structures", true, "Master toggle for chests (buried and unburied), beehives, and the Bog Witch's camp.");
             Group_SpawnersAndLandmarks = Bind(config, "02 - Master Groups", "Enable Spawners & Landmarks Group", true, "Master toggle for monster-spawner landmarks (Greydwarf Nest, Body Pile, Bone Pile).");
             Group_BossLocations = Bind(config, "02 - Master Groups", "Enable Boss Altars Group", true, "Master toggle for boss summoning altars (Eikthyr, Elder, Bonemass, Moder, Yagluth, the Queen).");
-            Group_DungeonLocations = Bind(config, "02 - Master Groups", "Enable Dungeon Entrances Group", true, "Master toggle for dungeon/cave Location entrances (crypts, sunken crypt, troll cave, mountain caves, Hildir's Smouldering Tomb/Howling Cavern/Sealed Tower, Bear Cave, Infested Mine) plus any unlisted dungeon-plane entrance caught by the physics-scan fallback.");
+            Group_DungeonLocations = Bind(config, "02 - Master Groups", "Enable Dungeon Entrances Group", true, "Master toggle for dungeon/cave Location entrances (crypts, sunken crypt, troll cave, mountain caves, Hildir's Smouldering Tomb/Howling Cavern/Sealed Tower, Bear Cave, Infested Mine, Putrid Hole) plus any unlisted dungeon-plane entrance caught by the physics-scan fallback.");
             Group_RunestoneLocations = Bind(config, "02 - Master Groups", "Enable Runestones Group", true, "Master toggle for every biome's runestone Locations, plus any unlisted/modded runestone caught by the physics-scan fallback.");
             Group_RuinLocations = Bind(config, "02 - Master Groups", "Enable Ruins & Structures Group", true, "Master toggle for the full ZoneSystem-based ruins/structures roster (ruined houses, stone towers, shipwrecks, Mistlands structures, tar pits, etc.), plus any unlisted/modded ruin caught by the physics-scan fallback. The Start Temple and Black Forest Trader are always shown and have no toggle.");
 

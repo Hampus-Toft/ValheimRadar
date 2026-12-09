@@ -3,6 +3,19 @@
 Versions 1.9.0, 1.12.0 and 1.12.1 were never released on their own; their changes are listed
 under 1.9.1 and 1.12.2.
 
+## 1.15.2 - 2026-12-09
+
+- **Added:** Ashlands points of interest are now pinned: **Fader Altar**, **Putrid Hole** (dungeon),
+  **Runestone (Ashlands)**, **Charred Fortress**, **Ashlands Ruins**, **Charred Ruins**, **Charred
+  Tower Ruins**, **Volture Nest**, **Place of Mystery**, plus **Monument of Torment** and **Sulfur
+  Arch** (both off by default). Most get a matching game icon instead of the plain map pin.
+- **Added:** Ashlands creatures (Charred Warrior, Marksman, Warlock and Twitcher, Morgen, Volture,
+  Fallen Valkyrie, Bonemaw, Lava Blob) and Deep North creatures (Seal, Barka, Frysling,
+  Gammeltroll, Ulv, Vile, Krigen, Hexen, Frost Blob, Pulp, Elaking, Eyeless One, Fallen Warrior)
+  get their own toggles and trophy icons, as does the boss Kall Fimbulbringer. They used to show
+  as "Hostile Monsters (Unlisted)" with a generic icon and their name always shown. If you had
+  turned that unlisted toggle off, turn these off in their own sections.
+
 ## 1.15.1 - 2026-12-09
 
 - **Added:** Mistlands **Hare** toggle (Creatures (Mistlands)), with its trophy icon. Hares used to

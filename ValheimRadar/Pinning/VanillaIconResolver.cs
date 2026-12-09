@@ -108,11 +108,28 @@ namespace ValheimRadar
             ["fish_magmafish"] = "fish11",
             ["fish_pufferfish"] = "fish12",
 
-            // Charred variants (matched via the generic hostile-monster bucket, since they have no
-            // dedicated RadarConfig.CreatureDefinitions entry of their own).
+            // Ashlands and Deep North (canonical keys of their CreatureDefinitions). Sprite names
+            // checked against Jotunn's sprite list. Charred Twitcher, Frysling, Fallen Warrior and Kall
+            // Fimbulbringer have no trophy sprite, so they stay on the category default.
             ["charred_melee"] = "TrophyCharredMelee",
             ["charred_archer"] = "TrophyCharredArcher",
             ["charred_mage"] = "TrophyCharredMage",
+            ["morgen"] = "TrophyMorgen",
+            ["volture"] = "TrophyVolture",
+            ["fallenvalkyrie"] = "TrophyFallenValkyrie",
+            ["bonemawserpent"] = "TrophyBonemawSerpent",
+            ["bloblava"] = "TrophyBlob_Lava",
+            ["seal"] = "TrophySeal",
+            ["barka"] = "TrophyBarka",
+            ["trollfrost"] = "TrophyFrostTroll",
+            ["ulv"] = "TrophyUlv",
+            ["unbjorn"] = "TrophyBjornUndead",
+            ["jotunwarrior"] = "TrophyJotunWarrior",
+            ["jotunwitch"] = "TrophyJotunWitch",
+            ["blobfrost"] = "TrophyBlob_Frost",
+            ["blobmork"] = "TrophyBlob_Morkhalla",
+            ["elaking"] = "TrophyElaking",
+            ["elakingmole"] = "TrophyMole",
 
             // Asksvin and Moose (canonical keys of their CreatureDefinitions). The baby prefab keys
             // (Growup -> adult) are kept for the cleaned-name fallback, mapped to the adult's sprite so a
