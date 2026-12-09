@@ -82,6 +82,8 @@ namespace ValheimRadar.Tests.Scanning
         [InlineData("hildir_cave", "dungeon_hildircave")]
         [InlineData("hildir_plainsfortress", "dungeon_hildirtower")]
         [InlineData("bearcave", "dungeon_bearcave")]
+        [InlineData("mistlands_dvergrtownentrance1", "dungeon_dvergrtown")]
+        [InlineData("mistlands_dvergrtownentrance2", "dungeon_dvergrtown")]
         public void LocationDefinitions_HildirDungeons_AreCuratedDungeonEntrances(string prefabLower, string canonicalKey)
         {
             Assert.True(RadarConfig.LocationPrefabLookup.TryGetValue(prefabLower, out var def));

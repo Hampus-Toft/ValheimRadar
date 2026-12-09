@@ -364,6 +364,7 @@ namespace ValheimRadar.Tests.Scanning
         [InlineData("moose", true)]
         [InlineData("deer", false)]
         [InlineData("bear", false)]
+        [InlineData("hare", false)]
         public void TameableSpecies_HaveTamedFilter(string canonicalKey, bool expected)
         {
             Assert.True(RadarConfig.Creatures.TryGetValue(canonicalKey, out var entry));

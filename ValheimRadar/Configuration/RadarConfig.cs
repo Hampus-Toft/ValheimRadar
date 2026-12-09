@@ -112,9 +112,16 @@ namespace ValheimRadar
             // since they're each unique-per-world landmarks players always want visible.
             public readonly bool AlwaysEnabled;
 
+            // Optional config-entry description. Lets a toggle mention the name players know a
+            // Location by (e.g. the in-game "Infested Mine") without renaming DisplayName, which is
+            // the config key and would reset existing users' toggle. Null = "Show {DisplayName}.".
+            public readonly string Description;
+
             public LocationDefinition(string canonicalKey, string[] prefabNames, string displayName, string section,
-                LocationGroup group, string iconPng, string vanillaIcon = null, bool defaultEnabled = true, bool alwaysEnabled = false)
+                LocationGroup group, string iconPng, string vanillaIcon = null, bool defaultEnabled = true, bool alwaysEnabled = false,
+                string description = null)
             {
+                Description = description;
                 CanonicalKey = canonicalKey;
                 PrefabNames = prefabNames;
                 DisplayName = displayName;
@@ -222,6 +229,9 @@ namespace ValheimRadar
             new CreatureDefinition("dvergr", new[] { "dvergr" }, "Dvergr", SecMistlands, isMonster: false),
             new CreatureDefinition("dvergrmage", new[] { "dvergrmage" }, "Dvergr Mage", SecMistlands, isMonster: true),
             new CreatureDefinition("fenring", new[] { "fenring", "fenring_cultist" }, "Fenring", SecMistlands, isMonster: true),
+            // Passive Mistlands critter (prefab "Hare", loca $enemy_hare). Previously only reachable
+            // via the generic "Passive Animals (Unlisted)" bucket, so it had no toggle or icon.
+            new CreatureDefinition("hare", new[] { "hare" }, "Hare", SecMistlands, isMonster: false),
             // Hatches from a Mistlands egg as "Chicken" and grows into a tameable "Hen". No trophy sprite.
             new CreatureDefinition("hen", new[] { "hen", "chicken" }, "Hen", SecMistlands, isMonster: false, tameable: true),
 
@@ -328,7 +338,8 @@ namespace ValheimRadar
             // Black Forest bear den. Its Location root has no ZNetView either, so the physics-scan
             // fallback's "bearcave" alias never fired in practice.
             new LocationDefinition("dungeon_bearcave", new[] { "bearcave" }, "Bear Cave", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png"),
-            new LocationDefinition("dungeon_dvergrtown", new[] { "mistlands_dvergrtownentrance1", "mistlands_dvergrtownentrance2" }, "Dvergr Town", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png"),
+            new LocationDefinition("dungeon_dvergrtown", new[] { "mistlands_dvergrtownentrance1", "mistlands_dvergrtownentrance2" }, "Dvergr Town", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png",
+                description: "Show Infested Mine entrances (the Dvergr town dungeons in the Mistlands)."),
 
             // RUNESTONES - one entry per biome variant.
             new LocationDefinition("runestone_greydwarfs", new[] { "runestone_greydwarfs" }, "Runestone (Greydwarfs)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
@@ -656,7 +667,7 @@ namespace ValheimRadar
             Group_FunctionalStructures = Bind(config, "02 - Master Groups", "Enable Functional Structures", true, "Master toggle for chests (buried and unburied), beehives, and the Bog Witch's camp.");
             Group_SpawnersAndLandmarks = Bind(config, "02 - Master Groups", "Enable Spawners & Landmarks Group", true, "Master toggle for monster-spawner landmarks (Greydwarf Nest, Body Pile, Bone Pile).");
             Group_BossLocations = Bind(config, "02 - Master Groups", "Enable Boss Altars Group", true, "Master toggle for boss summoning altars (Eikthyr, Elder, Bonemass, Moder, Yagluth, the Queen).");
-            Group_DungeonLocations = Bind(config, "02 - Master Groups", "Enable Dungeon Entrances Group", true, "Master toggle for dungeon/cave Location entrances (crypts, sunken crypt, troll cave, mountain caves, Hildir's Smouldering Tomb/Howling Cavern/Sealed Tower, Bear Cave, Dvergr town) plus any unlisted dungeon-plane entrance caught by the physics-scan fallback.");
+            Group_DungeonLocations = Bind(config, "02 - Master Groups", "Enable Dungeon Entrances Group", true, "Master toggle for dungeon/cave Location entrances (crypts, sunken crypt, troll cave, mountain caves, Hildir's Smouldering Tomb/Howling Cavern/Sealed Tower, Bear Cave, Infested Mine / Dvergr Town) plus any unlisted dungeon-plane entrance caught by the physics-scan fallback.");
             Group_RunestoneLocations = Bind(config, "02 - Master Groups", "Enable Runestones Group", true, "Master toggle for every biome's runestone Locations, plus any unlisted/modded runestone caught by the physics-scan fallback.");
             Group_RuinLocations = Bind(config, "02 - Master Groups", "Enable Ruins & Structures Group", true, "Master toggle for the full ZoneSystem-based ruins/structures roster (ruined houses, stone towers, shipwrecks, Mistlands structures, tar pits, etc.), plus any unlisted/modded ruin caught by the physics-scan fallback. The Start Temple and Black Forest Trader are always shown and have no toggle.");
 
@@ -700,7 +711,7 @@ namespace ValheimRadar
 
                 Locations[def.CanonicalKey] = new LocationConfigEntry
                 {
-                    Enabled = Bind(config, def.Section, def.DisplayName, def.DefaultEnabled, $"Show {def.DisplayName}.")
+                    Enabled = Bind(config, def.Section, def.DisplayName, def.DefaultEnabled, def.Description ?? $"Show {def.DisplayName}.")
                 };
             }
 

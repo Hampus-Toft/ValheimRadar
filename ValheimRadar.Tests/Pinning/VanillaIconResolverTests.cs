@@ -35,6 +35,16 @@ namespace ValheimRadar.Tests.Pinning
         }
 
         [Fact]
+        public void Hare_HasOwnDefinitionAndTrophySprite()
+        {
+            // Mistlands Hare used to fall into the generic passive-animal bucket (no toggle, no icon).
+            Assert.True(RadarConfig.AliasLookup.TryGetValue("hare", out var def));
+            Assert.Equal("hare", def.CanonicalKey);
+            Assert.False(def.IsMonster);
+            Assert.Equal("TrophyHare", VanillaIconResolver.GetCreatureTrophySprite(def.CanonicalKey));
+        }
+
+        [Fact]
         public void GetCreatureTrophySprite_UnknownKey_ReturnsNull()
         {
             Assert.Null(VanillaIconResolver.GetCreatureTrophySprite("not_a_real_creature"));

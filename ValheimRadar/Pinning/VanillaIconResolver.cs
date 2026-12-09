@@ -72,6 +72,7 @@ namespace ValheimRadar
             ["dvergrmage"] = "TrophyDvergr",
             ["dvergr"] = "TrophyDvergr",
             ["fenring"] = "TrophyFenring",
+            ["hare"] = "TrophyHare",
 
             // Bosses - now matched via their own RadarConfig.CreatureDefinitions entry (see
             // SecBosses), keyed by the same canonical key FindCreatureOverride resolves to, so
