@@ -60,5 +60,26 @@ namespace ValheimRadar.Tests.Configuration
                 if (File.Exists(path)) File.Delete(path);
             }
         }
+
+        [Fact]
+        public void MigrateRenamedKey_CopiesValueFromOldKeyAndDropsOrphan()
+        {
+            string path = Path.Combine(Path.GetTempPath(), $"ValheimRadar.Tests.{Guid.NewGuid():N}.cfg");
+            try
+            {
+                File.WriteAllText(path, "[18 - Locations (Dungeon Entrances)]\n\nDvergr Town = false\n");
+
+                var config = new ConfigFile(path, true);
+                var mine = config.Bind("18 - Locations (Dungeon Entrances)", "Infested Mine", true);
+                RadarConfig.MigrateRenamedKey(config, mine, "18 - Locations (Dungeon Entrances)", "Dvergr Town");
+
+                Assert.False(mine.Value);
+                Assert.DoesNotContain("Dvergr Town", File.ReadAllText(path));
+            }
+            finally
+            {
+                if (File.Exists(path)) File.Delete(path);
+            }
+        }
     }
 }

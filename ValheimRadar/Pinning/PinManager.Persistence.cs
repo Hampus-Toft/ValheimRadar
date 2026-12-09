@@ -289,7 +289,11 @@ namespace ValheimRadar
                 foreach (var entry in database.LoadDismissed()) dismissedPins.Add(entry.Key, entry.Value);
                 foreach (var entry in database.LoadChecked()) checkedPins.Add(entry.Key, entry.Value);
                 foreach (var entry in database.LoadRespawnTimers()) respawnTimers.Add(entry.CategoryKey, entry.Position, entry.PickedAt, entry.RespawnAt);
-                foreach (var loc in database.LoadLocations()) rawLocationPoints["loc:" + loc.LocationKey] = loc;
+                foreach (var loc in database.LoadLocations())
+                {
+                    loc.DisplayName = RadarConfig.GetCurrentLocationDisplayName(loc.CategoryKey, loc.DisplayName);
+                    rawLocationPoints["loc:" + loc.LocationKey] = loc;
+                }
 
                 if (loadPoints)
                 {

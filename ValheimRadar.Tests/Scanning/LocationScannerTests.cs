@@ -82,12 +82,34 @@ namespace ValheimRadar.Tests.Scanning
         [InlineData("hildir_cave", "dungeon_hildircave")]
         [InlineData("hildir_plainsfortress", "dungeon_hildirtower")]
         [InlineData("bearcave", "dungeon_bearcave")]
+        [InlineData("mistlands_dvergrtownentrance1", "dungeon_dvergrtown")]
+        [InlineData("mistlands_dvergrtownentrance2", "dungeon_dvergrtown")]
         public void LocationDefinitions_HildirDungeons_AreCuratedDungeonEntrances(string prefabLower, string canonicalKey)
         {
             Assert.True(RadarConfig.LocationPrefabLookup.TryGetValue(prefabLower, out var def));
             Assert.Equal(canonicalKey, def.CanonicalKey);
             Assert.Equal(RadarConfig.LocationGroup.DungeonEntrance, def.Group);
             Assert.True(ObjectEvaluator.IsCategoryEnabled($"location:{canonicalKey}"));
+        }
+
+        // The game calls DvergrTown "Infested Mine" ($location_dvergrtown); the old "Dvergr Town"
+        // config key is migrated, and saved pins are relabelled on load.
+        [Fact]
+        public void InfestedMine_UsesInGameNameAndMigratesOldKey()
+        {
+            var def = RadarConfig.CanonicalLocationLookup["dungeon_dvergrtown"];
+            Assert.Equal("Infested Mine", def.DisplayName);
+            Assert.Equal("Dvergr Town", def.LegacyDisplayName);
+            Assert.Equal("Infested Mine", RadarConfig.GetCurrentLocationDisplayName("location:dungeon_dvergrtown", "Dvergr Town"));
+        }
+
+        [Theory]
+        [InlineData("location:not_a_real_location", "Saved Name")]
+        [InlineData("resource:copper", "Saved Name")]
+        [InlineData(null, "Saved Name")]
+        public void GetCurrentLocationDisplayName_UnknownCategory_KeepsStoredName(string categoryKey, string stored)
+        {
+            Assert.Equal(stored, RadarConfig.GetCurrentLocationDisplayName(categoryKey, stored));
         }
 
         [Fact]

@@ -112,9 +112,16 @@ namespace ValheimRadar
             // since they're each unique-per-world landmarks players always want visible.
             public readonly bool AlwaysEnabled;
 
+            // The config key this Location's toggle had before DisplayName was renamed (e.g. "Dvergr
+            // Town" -> "Infested Mine"). Initialize copies a value saved under it onto the new key, so
+            // the rename doesn't reset the user's toggle. Null when it was never renamed.
+            public readonly string LegacyDisplayName;
+
             public LocationDefinition(string canonicalKey, string[] prefabNames, string displayName, string section,
-                LocationGroup group, string iconPng, string vanillaIcon = null, bool defaultEnabled = true, bool alwaysEnabled = false)
+                LocationGroup group, string iconPng, string vanillaIcon = null, bool defaultEnabled = true, bool alwaysEnabled = false,
+                string legacyDisplayName = null)
             {
+                LegacyDisplayName = legacyDisplayName;
                 CanonicalKey = canonicalKey;
                 PrefabNames = prefabNames;
                 DisplayName = displayName;
@@ -222,6 +229,9 @@ namespace ValheimRadar
             new CreatureDefinition("dvergr", new[] { "dvergr" }, "Dvergr", SecMistlands, isMonster: false),
             new CreatureDefinition("dvergrmage", new[] { "dvergrmage" }, "Dvergr Mage", SecMistlands, isMonster: true),
             new CreatureDefinition("fenring", new[] { "fenring", "fenring_cultist" }, "Fenring", SecMistlands, isMonster: true),
+            // Passive Mistlands critter (prefab "Hare", loca $enemy_hare). Previously only reachable
+            // via the generic "Passive Animals (Unlisted)" bucket, so it had no toggle or icon.
+            new CreatureDefinition("hare", new[] { "hare" }, "Hare", SecMistlands, isMonster: false),
             // Hatches from a Mistlands egg as "Chicken" and grows into a tameable "Hen". No trophy sprite.
             new CreatureDefinition("hen", new[] { "hen", "chicken" }, "Hen", SecMistlands, isMonster: false, tameable: true),
 
@@ -328,7 +338,10 @@ namespace ValheimRadar
             // Black Forest bear den. Its Location root has no ZNetView either, so the physics-scan
             // fallback's "bearcave" alias never fired in practice.
             new LocationDefinition("dungeon_bearcave", new[] { "bearcave" }, "Bear Cave", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png"),
-            new LocationDefinition("dungeon_dvergrtown", new[] { "mistlands_dvergrtownentrance1", "mistlands_dvergrtownentrance2" }, "Dvergr Town", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png"),
+            // In-game name is "Infested Mine" ($location_dvergrtown; "DvergrTown" is only the internal
+            // prefab/dungeon-generator name). Was labelled "Dvergr Town" before v1.15.1.
+            new LocationDefinition("dungeon_dvergrtown", new[] { "mistlands_dvergrtownentrance1", "mistlands_dvergrtownentrance2" }, "Infested Mine", SecDungeonLocations, LocationGroup.DungeonEntrance, "dungeon.png",
+                legacyDisplayName: "Dvergr Town"),
 
             // RUNESTONES - one entry per biome variant.
             new LocationDefinition("runestone_greydwarfs", new[] { "runestone_greydwarfs" }, "Runestone (Greydwarfs)", SecRunestoneLocations, LocationGroup.Runestone, "runestone.png"),
@@ -596,6 +609,33 @@ namespace ValheimRadar
             config.Save();
         }
 
+        // A value saved under a key's previous name (same section) is left behind as an orphaned
+        // entry; copy it onto the renamed entry and drop the orphan.
+        internal static void MigrateRenamedKey(ConfigFile config, ConfigEntryBase entry, string section, string legacyKey)
+        {
+            Dictionary<ConfigDefinition, string> orphans = GetOrphanedEntries(config);
+            var legacyDefinition = new ConfigDefinition(section, legacyKey);
+            if (orphans == null || !orphans.TryGetValue(legacyDefinition, out string serialized)) return;
+
+            orphans.Remove(legacyDefinition);
+            entry.SetSerializedValue(serialized);
+            config.Save();
+        }
+
+        // A saved Location keeps the label it was discovered with; show the current definition's
+        // name instead, so a renamed Location (e.g. "Dvergr Town" -> "Infested Mine") relabels
+        // existing pins. Unknown categories keep their stored name.
+        internal static string GetCurrentLocationDisplayName(string categoryKey, string storedName)
+        {
+            const string prefix = "location:";
+            if (categoryKey != null && categoryKey.StartsWith(prefix, StringComparison.Ordinal)
+                && CanonicalLocationLookup.TryGetValue(categoryKey.Substring(prefix.Length), out var def))
+            {
+                return def.DisplayName;
+            }
+            return storedName;
+        }
+
         // "01 - General" -> "1 - General", "03b - Bosses ..." -> "3b - Bosses ...". Null when the
         // section was never renamed (two-digit numbers were already sorted correctly).
         internal static string GetLegacySectionName(string section)
@@ -653,7 +693,7 @@ namespace ValheimRadar
             Group_FunctionalStructures = Bind(config, "02 - Master Groups", "Enable Functional Structures", true, "Master toggle for chests (buried and unburied), beehives, and the Bog Witch's camp.");
             Group_SpawnersAndLandmarks = Bind(config, "02 - Master Groups", "Enable Spawners & Landmarks Group", true, "Master toggle for monster-spawner landmarks (Greydwarf Nest, Body Pile, Bone Pile).");
             Group_BossLocations = Bind(config, "02 - Master Groups", "Enable Boss Altars Group", true, "Master toggle for boss summoning altars (Eikthyr, Elder, Bonemass, Moder, Yagluth, the Queen).");
-            Group_DungeonLocations = Bind(config, "02 - Master Groups", "Enable Dungeon Entrances Group", true, "Master toggle for dungeon/cave Location entrances (crypts, sunken crypt, troll cave, mountain caves, Hildir's Smouldering Tomb/Howling Cavern/Sealed Tower, Bear Cave, Dvergr town) plus any unlisted dungeon-plane entrance caught by the physics-scan fallback.");
+            Group_DungeonLocations = Bind(config, "02 - Master Groups", "Enable Dungeon Entrances Group", true, "Master toggle for dungeon/cave Location entrances (crypts, sunken crypt, troll cave, mountain caves, Hildir's Smouldering Tomb/Howling Cavern/Sealed Tower, Bear Cave, Infested Mine) plus any unlisted dungeon-plane entrance caught by the physics-scan fallback.");
             Group_RunestoneLocations = Bind(config, "02 - Master Groups", "Enable Runestones Group", true, "Master toggle for every biome's runestone Locations, plus any unlisted/modded runestone caught by the physics-scan fallback.");
             Group_RuinLocations = Bind(config, "02 - Master Groups", "Enable Ruins & Structures Group", true, "Master toggle for the full ZoneSystem-based ruins/structures roster (ruined houses, stone towers, shipwrecks, Mistlands structures, tar pits, etc.), plus any unlisted/modded ruin caught by the physics-scan fallback. The Start Temple and Black Forest Trader are always shown and have no toggle.");
 
@@ -699,6 +739,10 @@ namespace ValheimRadar
                 {
                     Enabled = Bind(config, def.Section, def.DisplayName, def.DefaultEnabled, $"Show {def.DisplayName}.")
                 };
+                if (def.LegacyDisplayName != null)
+                {
+                    MigrateRenamedKey(config, Locations[def.CanonicalKey].Enabled, def.Section, def.LegacyDisplayName);
+                }
             }
 
             TrackRaspberry = Bind(config, "10 - Resources (Berries)", "Raspberries", true, "Show wild Raspberry bushes.");

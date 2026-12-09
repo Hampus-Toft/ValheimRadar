@@ -3,6 +3,14 @@
 Versions 1.9.0, 1.12.0 and 1.12.1 were never released on their own; their changes are listed
 under 1.9.1 and 1.12.2.
 
+## 1.15.1 - 2026-12-09
+
+- **Added:** Mistlands **Hare** toggle (Creatures (Mistlands)), with its trophy icon. Hares used to
+  only show up under "Passive Animals (Unlisted)" with a generic icon.
+- **Fixed:** the Mistlands dungeon was labelled "Dvergr Town" (its internal name); its pin and
+  toggle now use the in-game name **Infested Mine**. Your on/off setting carries over, and pins
+  you'd already found are relabelled automatically.
+
 ## 1.15.0 - 2026-10-10
 
 - **Removed:** the **Raise Player Marker** setting. It didn't reliably draw your marker above the
