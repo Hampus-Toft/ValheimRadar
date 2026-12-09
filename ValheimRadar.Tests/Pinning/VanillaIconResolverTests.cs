@@ -44,6 +44,18 @@ namespace ValheimRadar.Tests.Pinning
             Assert.Equal("TrophyHare", VanillaIconResolver.GetCreatureTrophySprite(def.CanonicalKey));
         }
 
+        // Ashlands/Deep North variants (Fader's summons, the waking Morgen, Krigen's weapon variants)
+        // share their species' definition and trophy.
+        [Theory]
+        [InlineData("charred_melee_fader", "TrophyCharredMelee")]
+        [InlineData("morgen_nonsleeping", "TrophyMorgen")]
+        [InlineData("jotunwarriordualwield", "TrophyJotunWarrior")]
+        public void AshlandsAndDeepNorthVariants_ResolveToSpeciesTrophy(string prefabLower, string expectedSprite)
+        {
+            Assert.True(RadarConfig.AliasLookup.TryGetValue(prefabLower, out var def));
+            Assert.Equal(expectedSprite, VanillaIconResolver.GetCreatureTrophySprite(def.CanonicalKey));
+        }
+
         [Fact]
         public void GetCreatureTrophySprite_UnknownKey_ReturnsNull()
         {

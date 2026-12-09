@@ -104,6 +104,18 @@ namespace ValheimRadar.Tests.Scanning
         }
 
         [Theory]
+        [InlineData("faderlocation", "boss_fader", RadarConfig.LocationGroup.BossAltar, "TrophyFader")]
+        [InlineData("morgenhole2", "dungeon_putridhole", RadarConfig.LocationGroup.DungeonEntrance, "TrophyMorgen")]
+        [InlineData("placeofmystery3", "ruin_placeofmystery", RadarConfig.LocationGroup.Ruin, "mapicon_mysteriousplace2")]
+        public void AshlandsLocations_AreMappedWithVanillaIcon(string prefabLower, string canonicalKey, RadarConfig.LocationGroup group, string vanillaIcon)
+        {
+            Assert.True(RadarConfig.LocationPrefabLookup.TryGetValue(prefabLower, out var def));
+            Assert.Equal(canonicalKey, def.CanonicalKey);
+            Assert.Equal(group, def.Group);
+            Assert.Equal(vanillaIcon, ObjectEvaluator.GetVanillaIconForCategory($"location:{canonicalKey}"));
+        }
+
+        [Theory]
         [InlineData("location:not_a_real_location", "Saved Name")]
         [InlineData("resource:copper", "Saved Name")]
         [InlineData(null, "Saved Name")]

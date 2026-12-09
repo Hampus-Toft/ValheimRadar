@@ -56,10 +56,13 @@ names exist for this roster with no earlier precedent to reuse:
 
 Everything else in the Location roster reuses the existing `dungeon.png`,
 `runestone.png`, `ruin.png`, `stone_ring.png`, and `tarpit.png` category
-names. None of these have a vanilla-icon fallback (tier 3 is a no-op for
-them, same as for the older structure categories above), so an unpinned type
-falls straight through to the built-in default pin (tier 4) - fully
-functional out of the box, just visually generic until a PNG is supplied.
+names. Most of these have no vanilla-icon fallback (tier 3 is a no-op for
+them, same as for the older structure categories above), so they fall straight
+through to the built-in default pin (tier 4) - fully functional out of the box,
+just visually generic until a PNG is supplied. A few Ashlands Locations borrow a
+verified vanilla sprite (`LocationDefinition.VanillaIcon`): Putrid Hole
+(`TrophyMorgen`), Volture Nest (`VoltureEgg`), Place of Mystery
+(`mapicon_mysteriousplace2`) and Monument of Torment (`charredskull`).
 
 ## Naming key
 
